@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-3">Available Examinations</h3>
+
+<form method="GET" class="row g-2 mb-4">
+    <div class="col-md-6">
+        <input type="text" name="q" class="form-control" placeholder="Search exam name" value="{{ q }}">
+    </div>
+    <div class="col-md-4">
+        <select name="type" class="form-select">
+            <option value="">All Types</option>
+            {% for t in ['Viva', 'Practical', 'Project Demo', 'Assessment'] %}
+            <option {% if exam_type == t %}selected{% endif %}>{{ t }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-2">
+        <button class="btn btn-primary w-100">Search</button>
+    </div>
+</form>
+
+<table class="table table-bordered bg-white">
+    <tr>
+        <th>Exam</th><th>Course</th><th>Type</th><th>Duration</th><th>Max Marks</th><th>Booking Period</th><th>Action</th>
+    </tr>
+    {% for e in exams %}
+    <tr>
+        <td>{{ e.name }}</td>
+        <td>{{ e.course.name }}</td>
+        <td>{{ e.exam_type }}</td>
+        <td>{{ e.duration }} min</td>
+        <td>{{ e.max_marks }}</td>
+        <td>{{ e.booking_start }} to {{ e.booking_end }}</td>
+        <td><a href="/student/slots/{{ e.id }}" class="btn btn-sm btn-primary">View Slots</a></td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7" class="text-center">No exams found.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

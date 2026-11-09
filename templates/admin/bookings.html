@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-3">All Bookings</h3>
+
+<table class="table table-bordered bg-white">
+    <tr>
+        <th>ID</th><th>Student</th><th>Exam</th><th>Slot Date</th><th>Status</th><th>Reschedule to Slot</th>
+    </tr>
+    {% for b in bookings %}
+    <tr>
+        <td>{{ b.id }}</td>
+        <td>{{ b.student.name }}</td>
+        <td>{{ b.slot.exam.name }}</td>
+        <td>{{ b.slot.date }} {{ b.slot.start_time.strftime('%H:%M') }}</td>
+        <td>{{ b.status }}</td>
+        <td>
+            {% if b.status == 'Booked' %}
+            <form method="POST" action="/admin/bookings/reschedule/{{ b.id }}" class="d-flex">
+                <select name="slot_id" class="form-select form-select-sm">
+                    {% for s in all_slots %}
+                        {% if s.exam_id == b.slot.exam_id %}
+                        <option value="{{ s.id }}" {% if s.id == b.slot_id %}selected{% endif %}>
+                            {{ s.date }} {{ s.start_time.strftime('%H:%M') }} ({{ s.examiner.name }})
+                        </option>
+                        {% endif %}
+                    {% endfor %}
+                </select>
+                <button class="btn btn-sm btn-primary ms-1">Move</button>
+            </form>
+            {% endif %}
+        </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6" class="text-center">No bookings yet.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

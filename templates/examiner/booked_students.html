@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-3">Students Booked in My Slots</h3>
+
+<table class="table table-bordered bg-white">
+    <tr>
+        <th>Student</th><th>Exam</th><th>Slot</th><th>Marks</th><th>Action</th>
+    </tr>
+    {% for b in bookings %}
+    <tr>
+        <td>{{ b.student.name }}</td>
+        <td>{{ b.slot.exam.name }}</td>
+        <td>{{ b.slot.date }} {{ b.slot.start_time.strftime('%H:%M') }}</td>
+        <td>{% if b.total_marks is not none %}{{ b.total_marks }} / {{ b.slot.exam.max_marks }}{% else %}Not evaluated{% endif %}</td>
+        <td><a href="/examiner/evaluate/{{ b.id }}" class="btn btn-sm btn-primary">Evaluate</a></td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5" class="text-center">No students booked yet.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

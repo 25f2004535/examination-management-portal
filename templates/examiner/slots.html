@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+    <h3>My Slots</h3>
+    <a href="/examiner/slots/add" class="btn btn-primary">+ Create Slot</a>
+</div>
+
+<table class="table table-bordered bg-white">
+    <tr>
+        <th>ID</th><th>Exam</th><th>Date</th><th>Time</th><th>Seats</th><th>Status</th><th>Action</th>
+    </tr>
+    {% for s in slots %}
+    <tr>
+        <td>{{ s.id }}</td>
+        <td>{{ s.exam.name }}</td>
+        <td>{{ s.date }}</td>
+        <td>{{ s.start_time.strftime('%H:%M') }} - {{ s.end_time.strftime('%H:%M') }}</td>
+        <td>{{ s.available_seats }} / {{ s.capacity }}</td>
+        <td>{{ s.status }}</td>
+        <td>
+            <a href="/examiner/slots/edit/{{ s.id }}" class="btn btn-sm btn-warning">Edit</a>
+            <form method="POST" action="/examiner/slots/delete/{{ s.id }}" class="d-inline">
+                <button class="btn btn-sm btn-danger">Delete</button>
+            </form>
+        </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7" class="text-center">No slots yet.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

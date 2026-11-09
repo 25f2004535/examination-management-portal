@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Evaluate: {{ booking.student.name }}</h3>
+<p>Exam: {{ booking.slot.exam.name }}</p>
+
+<form method="POST" class="card card-body">
+    {% for r in rubrics %}
+    <div class="mb-3">
+        <label class="form-label">{{ r.criterion }} (max {{ r.max_marks }})</label>
+        <input type="number" name="marks_{{ r.id }}" min="0" max="{{ r.max_marks }}"
+               class="form-control" value="{{ scores.get(r.id, '') }}" required>
+    </div>
+    {% else %}
+    <p>No rubrics have been created for this exam yet.</p>
+    {% endfor %}
+
+    <div class="mb-3">
+        <label class="form-label">Remarks</label>
+        <textarea name="remarks" class="form-control">{{ booking.remarks or '' }}</textarea>
+    </div>
+
+    <div class="form-check mb-3">
+        <input type="checkbox" name="published" class="form-check-input" id="pub" {% if booking.published %}checked{% endif %}>
+        <label class="form-check-label" for="pub">Publish result to student</label>
+    </div>
+
+    <button class="btn btn-success">Submit Marks</button>
+</form>
+{% endblock %}

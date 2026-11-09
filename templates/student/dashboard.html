@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-4">Student Dashboard</h3>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4"><div class="card text-center"><div class="card-body">
+        <h2>{{ exams|length }}</h2><p class="mb-0">Available Exams</p></div></div></div>
+    <div class="col-md-4"><div class="card text-center"><div class="card-body">
+        <h2>{{ bookings|length }}</h2><p class="mb-0">My Bookings</p></div></div></div>
+    <div class="col-md-4"><div class="card text-center"><div class="card-body">
+        <h2>{{ results_count }}</h2><p class="mb-0">Published Results</p></div></div></div>
+</div>
+
+<h5>Upcoming / Booked Exams</h5>
+<table class="table table-bordered bg-white">
+    <tr><th>Exam</th><th>Date</th><th>Time</th><th>Status</th></tr>
+    {% for b in bookings %}
+    <tr>
+        <td>{{ b.slot.exam.name }}</td>
+        <td>{{ b.slot.date }}</td>
+        <td>{{ b.slot.start_time.strftime('%H:%M') }}</td>
+        <td>{{ b.status }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4" class="text-center">No bookings yet.</td></tr>
+    {% endfor %}
+</table>
+
+<a href="/student/exams" class="btn btn-primary">See Available Exams</a>
+{% endblock %}

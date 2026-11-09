@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Rubrics for: {{ exam.name }}</h3>
+<a href="/admin/exams" class="btn btn-secondary btn-sm mb-3">Back to Exams</a>
+
+<table class="table table-bordered bg-white">
+    <tr>
+        <th>Criterion</th><th>Max Marks</th><th>Weightage</th><th>Description</th><th>Action</th>
+    </tr>
+    {% for r in rubrics %}
+    <tr>
+        <td>{{ r.criterion }}</td>
+        <td>{{ r.max_marks }}</td>
+        <td>{{ r.weightage }}</td>
+        <td>{{ r.description }}</td>
+        <td>
+            <form method="POST" action="/admin/rubrics/delete/{{ r.id }}">
+                <button class="btn btn-sm btn-danger">Delete</button>
+            </form>
+        </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5" class="text-center">No rubrics yet.</td></tr>
+    {% endfor %}
+</table>
+
+<h5 class="mt-4">Add Rubric</h5>
+<form method="POST" class="card card-body">
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Criterion Name</label>
+            <input type="text" name="criterion" class="form-control" required>
+        </div>
+        <div class="col-md-2 mb-3">
+            <label class="form-label">Max Marks</label>
+            <input type="number" name="max_marks" class="form-control" required>
+        </div>
+        <div class="col-md-2 mb-3">
+            <label class="form-label">Weightage</label>
+            <input type="number" name="weightage" class="form-control">
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">Description</label>
+            <input type="text" name="description" class="form-control">
+        </div>
+    </div>
+    <button class="btn btn-primary">Add Rubric</button>
+</form>
+{% endblock %}

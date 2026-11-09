@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Slots for: {{ exam.name }}</h3>
+<a href="/student/exams" class="btn btn-secondary btn-sm mb-3">Back to Exams</a>
+
+<table class="table table-bordered bg-white">
+    <tr>
+        <th>Date</th><th>Time</th><th>Examiner</th><th>Seats Left</th><th>Action</th>
+    </tr>
+    {% for s in slots %}
+    <tr>
+        <td>{{ s.date }}</td>
+        <td>{{ s.start_time.strftime('%H:%M') }} - {{ s.end_time.strftime('%H:%M') }}</td>
+        <td>{{ s.examiner.name }}</td>
+        <td>{{ s.available_seats }} / {{ s.capacity }}</td>
+        <td>
+            {% if s.status == 'Available' %}
+            <form method="POST" action="/student/book/{{ s.id }}">
+                <button class="btn btn-sm btn-success">Book</button>
+            </form>
+            {% else %}
+            <span class="text-muted">{{ s.status }}</span>
+            {% endif %}
+        </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5" class="text-center">No slots available.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

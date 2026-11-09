@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-3">All Examination Slots</h3>
+
+<table class="table table-bordered bg-white">
+    <tr>
+        <th>ID</th><th>Exam</th><th>Examiner</th><th>Date</th><th>Time</th>
+        <th>Seats</th><th>Status</th><th>Change Examiner</th>
+    </tr>
+    {% for s in slots %}
+    <tr>
+        <td>{{ s.id }}</td>
+        <td>{{ s.exam.name }}</td>
+        <td>{{ s.examiner.name }}</td>
+        <td>{{ s.date }}</td>
+        <td>{{ s.start_time.strftime('%H:%M') }} - {{ s.end_time.strftime('%H:%M') }}</td>
+        <td>{{ s.available_seats }} / {{ s.capacity }}</td>
+        <td>{{ s.status }}</td>
+        <td>
+            <form method="POST" action="/admin/slots/change_examiner/{{ s.id }}" class="d-flex">
+                <select name="examiner_id" class="form-select form-select-sm">
+                    {% for e in examiners %}
+                    <option value="{{ e.id }}" {% if e.id == s.examiner_id %}selected{% endif %}>{{ e.name }}</option>
+                    {% endfor %}
+                </select>
+                <button class="btn btn-sm btn-primary ms-1">Save</button>
+            </form>
+        </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="8" class="text-center">No slots yet.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

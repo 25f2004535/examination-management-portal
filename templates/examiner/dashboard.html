@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-4">Examiner Dashboard</h3>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4"><div class="card text-center"><div class="card-body">
+        <h2>{{ exams|length }}</h2><p class="mb-0">Assigned Exams</p></div></div></div>
+    <div class="col-md-4"><div class="card text-center"><div class="card-body">
+        <h2>{{ slots|length }}</h2><p class="mb-0">My Slots</p></div></div></div>
+    <div class="col-md-4"><div class="card text-center"><div class="card-body">
+        <h2>{{ booked_count }}</h2><p class="mb-0">Students Booked</p></div></div></div>
+    <div class="col-md-4"><div class="card text-center"><div class="card-body">
+        <h2>{{ pending_count }}</h2><p class="mb-0">Pending Evaluations</p></div></div></div>
+</div>
+
+<h5>Examinations</h5>
+<table class="table table-bordered bg-white">
+    <tr><th>Exam</th><th>Course</th><th>Slot Creation Period</th><th>Status</th></tr>
+    {% for e in exams %}
+    <tr>
+        <td>{{ e.name }}</td>
+        <td>{{ e.course.name }}</td>
+        <td>{{ e.slot_create_start }} to {{ e.slot_create_end }}</td>
+        <td>{{ e.status }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4" class="text-center">No exams.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}
