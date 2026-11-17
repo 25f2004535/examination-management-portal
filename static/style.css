@@ -1,0 +1,14 @@
+/* Small custom styles on top of Bootstrap */
+body { min-height: 100vh; }
+.navbar-brand { font-weight: 700; letter-spacing: 1px; }
+table th { background-color: #f1f3f5; white-space: nowrap; }
+table td { vertical-align: middle; }
+.card { border-radius: 8px; }
+
+
+.login-page {
+    min-height: 100vh;
+    background-image: url("/static/img/login-background.png");
+    background-size: cover;
+    background-position: center;
+}
