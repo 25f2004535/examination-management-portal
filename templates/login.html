@@ -1,31 +1,74 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="row justify-content-center">
-    <div class="col-md-5">
-        <div class="card shadow-sm">
-            <div class="card-body">
-                <h3 class="text-center mb-4">Login</h3>
+
+<div class="login-page">
+
+    <div class="login-card-container"  style="max-width: 500px; margin: 40px auto;">
+
+        <div class="card shadow-sm login-card">
+
+            <div class="card-body p-4">
+
+                <div class="text-center mb-4">
+                    <h3 class="fw-bold">Welcome Back!</h3>
+                    <p class="text-muted">
+                        Examination Management Portal
+                    </p>
+                </div>
 
                 <form method="POST">
+
                     <div class="mb-3">
-                        <label class="form-label">Email</label>
-                        <input type="email" name="email" class="form-control" required>
+                        <label class="form-label fw-semibold">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            name="email"
+                            class="form-control"
+                            placeholder="Enter your email"
+                            required
+                        >
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label">Password</label>
-                        <input type="password" name="password" class="form-control" required>
+                        <label class="form-label fw-semibold">
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            name="password"
+                            class="form-control"
+                            placeholder="Enter your password"
+                            required
+                        >
                     </div>
 
-                    <button type="submit" class="btn btn-primary w-100">Login</button>
+                    <button type="submit"
+                            class="btn btn-primary w-100 py-2">
+                        Login
+                    </button>
+
                 </form>
 
-                <p class="text-center mt-3">
-                    New here? <a href="{{ url_for('register') }}">Register</a>
+                <hr class="my-4">
+
+                <p class="text-center mb-0">
+                    New here?
+                    <a href="{{ url_for('auth_routes.register') }}"
+                       class="fw-semibold text-primary">
+                        Create an Account
+                    </a>
                 </p>
+
             </div>
+
         </div>
+
     </div>
-</div>
+
+</div> 
 {% endblock %}

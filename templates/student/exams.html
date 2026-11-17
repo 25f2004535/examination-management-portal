@@ -21,11 +21,12 @@
 
 <table class="table table-bordered bg-white">
     <tr>
-        <th>Exam</th><th>Course</th><th>Type</th><th>Duration</th><th>Max Marks</th><th>Booking Period</th><th>Action</th>
+        <th>Exam</th><th>Course ID</th><th>Course</th><th>Type</th><th>Duration</th><th>Max Marks</th><th>Booking Period</th><th>Action</th>
     </tr>
     {% for e in exams %}
     <tr>
         <td>{{ e.name }}</td>
+        <td>{{ e.course.course_id }}</td>
         <td>{{ e.course.name }}</td>
         <td>{{ e.exam_type }}</td>
         <td>{{ e.duration }} min</td>
@@ -34,7 +35,7 @@
         <td><a href="/student/slots/{{ e.id }}" class="btn btn-sm btn-primary">View Slots</a></td>
     </tr>
     {% else %}
-    <tr><td colspan="7" class="text-center">No exams found.</td></tr>
+    <tr><td colspan="8" class="text-center">No exams found.</td></tr>
     {% endfor %}
 </table>
 {% endblock %}

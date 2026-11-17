@@ -8,7 +8,7 @@
         <select name="course_id" class="form-select" required>
             {% for c in courses %}
             <option value="{{ c.id }}" {% if exam and exam.course_id == c.id %}selected{% endif %}>
-                {{ c.code }} - {{ c.name }}
+                {{ c.course_id }} | {{ c.code }} - {{ c.name }}
             </option>
             {% endfor %}
         </select>

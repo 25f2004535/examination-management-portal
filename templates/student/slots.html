@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 <h3>Slots for: {{ exam.name }}</h3>
+<p class="text-muted">Course ID: {{ exam.course.course_id }} - {{ exam.course.name }}</p>
 <a href="/student/exams" class="btn btn-secondary btn-sm mb-3">Back to Exams</a>
 
 <table class="table table-bordered bg-white">

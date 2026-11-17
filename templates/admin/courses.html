@@ -7,11 +7,11 @@
 
 <table class="table table-bordered bg-white">
     <tr>
-        <th>ID</th><th>Code</th><th>Name</th><th>Status</th><th>Action</th>
+        <th>Course ID</th><th>Code</th><th>Name</th><th>Status</th><th>Action</th>
     </tr>
     {% for c in courses %}
     <tr>
-        <td>{{ c.id }}</td>
+        <td>{{ c.course_id }}</td>
         <td>{{ c.code }}</td>
         <td>{{ c.name }}</td>
         <td>{{ c.status }}</td>

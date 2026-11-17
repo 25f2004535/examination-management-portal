@@ -3,6 +3,12 @@
 <h3>{% if course %}Edit{% else %}Add{% endif %} Course</h3>
 
 <form method="POST" class="card card-body mt-3">
+    {% if course %}
+    <div class="mb-3">
+        <label class="form-label">Course ID (auto generated)</label>
+        <input type="text" class="form-control" value="{{ course.course_id }}" disabled>
+    </div>
+    {% endif %}
     <div class="mb-3">
         <label class="form-label">Course Code</label>
         <input type="text" name="code" class="form-control" value="{{ course.code if course else '' }}" required>

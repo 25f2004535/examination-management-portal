@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
-<h3 class="mb-4">Student Dashboard</h3>
+<h3 class="mb-1">Student Dashboard</h3>
+<p class="text-muted mb-4">Student ID: <b>{{ current_user.student_id }}</b></p>
 
 <div class="row g-3 mb-4">
     <div class="col-md-4"><div class="card text-center"><div class="card-body">
@@ -13,16 +14,17 @@
 
 <h5>Upcoming / Booked Exams</h5>
 <table class="table table-bordered bg-white">
-    <tr><th>Exam</th><th>Date</th><th>Time</th><th>Status</th></tr>
+    <tr><th>Course ID</th><th>Exam</th><th>Date</th><th>Time</th><th>Status</th></tr>
     {% for b in bookings %}
     <tr>
+        <td>{{ b.slot.exam.course.course_id }}</td>
         <td>{{ b.slot.exam.name }}</td>
         <td>{{ b.slot.date }}</td>
         <td>{{ b.slot.start_time.strftime('%H:%M') }}</td>
         <td>{{ b.status }}</td>
     </tr>
     {% else %}
-    <tr><td colspan="4" class="text-center">No bookings yet.</td></tr>
+    <tr><td colspan="5" class="text-center">No bookings yet.</td></tr>
     {% endfor %}
 </table>
 

@@ -1,7 +1,9 @@
 {% extends "base.html" %}
 {% block content %}
 <h3>Evaluate: {{ booking.student.name }}</h3>
-<p>Exam: {{ booking.slot.exam.name }}</p>
+<p>Student ID: <b>{{ booking.student.student_id }}</b><br>
+   Course ID: <b>{{ booking.slot.exam.course.course_id }}</b> ({{ booking.slot.exam.course.name }})<br>
+   Exam: {{ booking.slot.exam.name }}</p>
 
 <form method="POST" class="card card-body">
     {% for r in rubrics %}

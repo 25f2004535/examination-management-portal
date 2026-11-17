@@ -3,10 +3,10 @@
 <h3 class="mb-3">Students</h3>
 
 <table class="table table-bordered bg-white">
-    <tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th></tr>
+    <tr><th>Student ID</th><th>Name</th><th>Email</th><th>Phone</th></tr>
     {% for s in students %}
     <tr>
-        <td>{{ s.id }}</td>
+        <td>{{ s.student_id }}</td>
         <td>{{ s.name }}</td>
         <td>{{ s.email }}</td>
         <td>{{ s.phone }}</td>

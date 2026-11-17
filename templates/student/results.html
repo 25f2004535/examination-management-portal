@@ -3,15 +3,16 @@
 <h3 class="mb-3">My Results</h3>
 
 <table class="table table-bordered bg-white">
-    <tr><th>Exam</th><th>Marks</th><th>Remarks / Feedback</th></tr>
+    <tr><th>Course ID</th><th>Exam</th><th>Marks</th><th>Remarks / Feedback</th></tr>
     {% for b in bookings %}
     <tr>
+        <td>{{ b.slot.exam.course.course_id }}</td>
         <td>{{ b.slot.exam.name }}</td>
         <td>{{ b.total_marks }} / {{ b.slot.exam.max_marks }}</td>
         <td>{{ b.remarks }}</td>
     </tr>
     {% else %}
-    <tr><td colspan="3" class="text-center">No published results yet.</td></tr>
+    <tr><td colspan="4" class="text-center">No published results yet.</td></tr>
     {% endfor %}
 </table>
 {% endblock %}
